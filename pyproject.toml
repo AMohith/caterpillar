@@ -1,0 +1,33 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "caterpillar"
+version = "0.1.0"
+description = "EPUB to text/markdown converter with proper pacing and structure"
+readme = "README.md"
+requires-python = ">=3.10"
+license = {text = "MIT"}
+authors = [
+    {name = "Mohith Adinaboina"}
+]
+dependencies = [
+    "EbookLib>=0.18",
+    "html2text>=2024.2.26",
+    "beautifulsoup4>=4.12",
+    "lxml>=5.0",
+    "tqdm>=4.66",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.0",
+]
+
+[project.scripts]
+caterpillar = "caterpillar.cli:main"
+ctplr = "caterpillar.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
